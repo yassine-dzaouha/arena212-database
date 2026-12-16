@@ -6,7 +6,7 @@ CREATE TABLE jeux (
     id int AUTO_INCREMENT PRIMARY KEY,
     titre varchar(50) UNIQUE,
     genre varchar(50),
-    platform enum('PC','Mobile','Console')
+    plateforme enum('PC','Mobile','Console')
 );
 
 CREATE TABLE tournois (
@@ -14,7 +14,7 @@ CREATE TABLE tournois (
     nom varchar(50),
     ville varchar(50),
     date_tournoi date,
-    prize_pool decimal(10,0) DEFAULT 0 CHECK (prize_pool),
+    prize_pool decimal(10,0) DEFAULT 0 CHECK (prize_pool >= 0),
     status enum('a_venir','en_cours','termine'),
     jeu_id INT NOT NULL,
     FOREIGN KEY (jeu_id) REFERENCES jeux (id) ON DELETE RESTRICT
@@ -37,6 +37,6 @@ CREATE TABLE inscriptions (
     FOREIGN KEY (tournoi_id) REFERENCES tournois (id) ON DELETE RESTRICT,
     PRIMARY KEY (joueur_id, tournoi_id),
     date_inscription datetime,
-    classement_final int CHECK (classement_final > 0),
-    points_gagnes int NOT NULL DEFAULT 0 CHECK (points_gagnes > 0)
-)
+    classement_final int CHECK (classement_final >= 0),
+    points_gagnes int NOT NULL DEFAULT 0 CHECK (points_gagnes >= 0)
+);
